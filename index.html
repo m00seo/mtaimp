@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTA Impianti | Ristrutturazioni e Impianti Chiavi in Mano a Tromello</title>
+    <meta name="description" content="MTA Impianti: L'eccellenza tecnica a Tromello. Ristrutturazioni chiavi in mano, domotica, impianti certificati. Referente unico e zero stress.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome per le Icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brandBlue: '#1e3a8a',
+                        brandOrange: '#f59e0b',
+                        brandOrangeHover: '#d97706',
+                        anthracite: '#1f2937'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animazione urgenza barra rossa */
+        @keyframes pulse-bg {
+            0%, 100% { background-color: #dc2626; }
+            50% { background-color: #b91c1c; }
+        }
+        .bg-urgency { animation: pulse-bg 2.5s infinite; }
+        
+        /* Stile Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 4px; }
+
+        /* Transizioni FAQ Accordion */
+        .faq-answer { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+        .faq-answer.open { max-height: 500px; opacity: 1; }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-btn.active .faq-icon { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- TOP BAR URGENZA + COUNTDOWN -->
+    <div class="bg-urgency text-white py-2 px-4 shadow-md z-50 relative">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-center text-center text-sm md:text-base font-bold tracking-wide gap-2 md:gap-4">
+            <div>
+                <i class="fa-solid fa-triangle-exclamation mr-1 text-yellow-300"></i> 
+                DETRAZIONI 2026: Recupera fino al 65% della spesa. Pratiche ENEA incluse nel prezzo!
+            </div>
+            <div class="hidden md:block">|</div>
+            <div class="flex items-center bg-black/30 px-3 py-1 rounded-md border border-white/20">
+                <span class="mr-2 text-xs uppercase tracking-wider text-gray-200">Scade tra:</span>
+                <span id="countdown" class="font-mono text-yellow-300 font-black tracking-widest">--g --h --m --s</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-brandBlue text-white flex items-center justify-center rounded-lg font-black text-xl shadow-inner">
+                    MTA
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-black text-brandBlue text-xl leading-none">IMPIANTI</span>
+                    <span class="text-xs text-gray-500 font-semibold tracking-wider">DI TIRABOSCHI M. SRL</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex flex-col text-right mr-4 border-r-2 border-gray-200 pr-4">
+                    <span class="text-xs text-gray-500 font-bold uppercase">Assistenza Diretta</span>
+                    <a href="tel:+390000000000" class="text-brandBlue font-black text-lg hover:text-brandOrange transition">0382.000000</a>
+                </div>
+                <a href="#contatti" class="bg-brandBlue hover:bg-blue-800 text-white px-5 py-2.5 rounded-md font-bold shadow-md transition flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i> <span class="hidden sm:inline">Prenota Sopralluogo</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-anthracite py-20 lg:py-32 overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-block bg-brandOrange text-white font-bold px-4 py-1 rounded-full text-sm mb-6 uppercase tracking-wider shadow-lg">
+                Attivi a Tromello e in tutta la Lomellina
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight tracking-tight">
+                Trasformiamo la tua casa in un <span class="text-brandOrange text-transparent bg-clip-text bg-gradient-to-r from-brandOrange to-yellow-400">Capolavoro di Tecnologia</span> ed Efficienza.
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 font-light max-w-3xl mx-auto leading-relaxed">
+                Zero stress, <strong class="text-white font-bold border-b-2 border-brandOrange">un solo interlocutore</strong> e impianti certificati per un risparmio energetico reale. 100% Chiavi in Mano.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contatti" class="bg-brandOrange hover:bg-brandOrangeHover text-white font-black py-4 px-8 rounded-lg text-lg shadow-[0_0_20px_rgba(245,158,11,0.5)] transition transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    SÌ, VOGLIO IL SOPRALLUOGO GRATUITO <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHI SIAMO (AUTHORITY) -->
+    <section class="py-20 bg-white border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-brandBlue font-bold tracking-wider uppercase text-sm">La Nostra Storia</span>
+                <h2 class="text-3xl md:text-4xl font-black text-anthracite mt-2 mb-6">MTA Impianti: L'eccellenza tecnica di Tromello dal cuore della Lomellina.</h2>
+                <div class="w-24 h-1.5 bg-brandOrange mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="prose prose-lg mx-auto text-gray-600 space-y-6">
+                <p class="leading-relaxed">
+                    Sotto la guida attenta e la leadership di <strong>Tiraboschi M.</strong>, MTA Impianti è cresciuta negli anni diventando il punto di riferimento a Tromello e in tutta la provincia per chi rifiuta i compromessi. Non siamo semplici artigiani, ma veri e propri "sarti" dell'impiantistica e della ristrutturazione.
+                </p>
+                <p class="leading-relaxed border-l-4 border-brandOrange pl-6 bg-gray-50 py-4 rounded-r-lg font-medium text-gray-800 shadow-sm">
+                    La nostra non è una semplice partita IVA, ma una <strong>S.r.l. solida e strutturata</strong>. Questo significa per i nostri clienti garanzie reali, capitali sociali a tutela dei lavori e una flotta di tecnici assunti, formati e aggiornati costantemente sulle ultime normative europee. Dimenticate il classico "operaio col furgone" che sparisce a metà cantiere.
+                </p>
+                <p class="leading-relaxed">
+                    Il nostro segreto? Un <strong>approccio ingegneristico</strong>. Noi non vediamo un cantiere come un insieme di mattoni e tubi, ma come un sistema tecnologico integrato. Ogni cavo, ogni tubazione e ogni parete viene progettata affinché il risultato finale sia una casa che consuma meno, garantisce il massimo comfort e si controlla con un dito.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- I 5 PILASTRI -->
+    <section class="py-20 bg-gray-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-anthracite mb-4">I Nostri 5 Pilastri Operativi</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Il metodo MTA per garantire risultati eccellenti, rispetto dei tempi e zero sorprese in fattura.</p>
+            </div>
+
+            <div class="space-y-8 max-w-5xl mx-auto">
+                <!-- Pilastro 1 -->
+                <div class="flex flex-col md:flex-row bg-white rounded-2xl p-8 shadow-md border border-gray-100 hover:border-brandBlue transition duration-300">
+                    <div class="md:w-1/4 flex justify-center items-center mb-6 md:mb-0">
+                        <div class="w-20 h-20 bg-blue-50 text-brandBlue rounded-full flex items-center justify-center text-3xl shadow-inner">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 md:pl-8 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-anthracite mb-3">1. Progettazione Interna</h3>
+                        <p class="text-gray-600 leading-relaxed">Non deleghiamo nulla al caso o a studi esterni che non conoscono il cantiere. I nostri tecnici studiano internamente ogni singolo cavo, tubo e muro portante. Questo elimina gli imprevisti in fase di esecuzione e assicura che il progetto cartaceo corrisponda esattamente alla realtà.</p>
+                    </div>
+                </div>
+
+                <!-- Pilastro 2 -->
+                <div class="flex flex-col md:flex-row-reverse bg-white rounded-2xl p-8 shadow-md border border-gray-100 hover:border-brandOrange transition duration-300">
+                    <div class="md:w-1/4 flex justify-center items-center mb-6 md:mb-0">
+                        <div class="w-20 h-20 bg-orange-50 text-brandOrange rounded-full flex items-center justify-center text-3xl shadow-inner">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 md:pr-8 flex flex-col justify-center text-left md:text-right">
+                        <h3 class="text-2xl font-bold text-anthracite mb-3">2. Certificazioni a Norma di Legge</h3>
+                        <p class="text-gray-600 leading-relaxed">La sicurezza della tua famiglia non ha prezzo. Al termine dei lavori, rilasciamo immediatamente e senza solleciti tutte le Dichiarazioni di Conformità (Di.Co.) e i libretti d'impianto aggiornati. Sei sempre tutelato, anche in caso di controlli o rivendita dell'immobile.</p>
+                    </div>
+                </div>
+
+                <!-- Pilastro 3 -->
+                <div class="flex flex-col md:flex-row bg-white rounded-2xl p-8 shadow-md border border-gray-100 hover:border-brandBlue transition duration-300">
+                    <div class="md:w-1/4 flex justify-center items-center mb-6 md:mb-0">
+                        <div class="w-20 h-20 bg-blue-50 text-brandBlue rounded-full flex items-center justify-center text-3xl shadow-inner">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 md:pl-8 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-anthracite mb-3">3. Risparmio Energetico Reale</h3>
+                        <p class="text-gray-600 leading-relaxed">Attraverso analisi termografiche e software di calcolo avanzati, dimensioniamo i tuoi impianti per evitare sprechi. L'obiettivo? Farti recuperare l'intero costo dell'investimento tagliando le bollette di luce e gas fino al 40% fin dal primo mese di accensione.</p>
+                    </div>
+                </div>
+
+                <!-- Pilastro 4 -->
+                <div class="flex flex-col md:flex-row-reverse bg-white rounded-2xl p-8 shadow-md border border-gray-100 hover:border-brandOrange transition duration-300">
+                    <div class="md:w-1/4 flex justify-center items-center mb-6 md:mb-0">
+                        <div class="w-20 h-20 bg-orange-50 text-brandOrange rounded-full flex items-center justify-center text-3xl shadow-inner">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 md:pr-8 flex flex-col justify-center text-left md:text-right">
+                        <h3 class="text-2xl font-bold text-anthracite mb-3">4. Domotica Evoluta Integrata</h3>
+                        <p class="text-gray-600 leading-relaxed">Trasformiamo la tua casa in un organismo intelligente. Controllo di luci, tapparelle, clima e allarme da un'unica app sul tuo smartphone. Gestisci la tua abitazione da remoto, ovunque ti trovi nel mondo: che tu sia in ufficio o in vacanza, la tua casa risponde ai tuoi comandi.</p>
+                    </div>
+                </div>
+
+                <!-- Pilastro 5 -->
+                <div class="flex flex-col md:flex-row bg-white rounded-2xl p-8 shadow-md border border-gray-100 hover:border-brandBlue transition duration-300">
+                    <div class="md:w-1/4 flex justify-center items-center mb-6 md:mb-0">
+                        <div class="w-20 h-20 bg-blue-50 text-brandBlue rounded-full flex items-center justify-center text-3xl shadow-inner">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 md:pl-8 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-anthracite mb-3">5. Assistenza Post-Vendita</h3>
+                        <p class="text-gray-600 leading-relaxed">Il nostro lavoro non finisce con la consegna delle chiavi. Offriamo piani di manutenzione programmata (pulizia filtri caldaie/clima, check-up quadri elettrici, test allarmi) per garantirti la massima efficienza nel tempo. Non ti lasceremo mai al freddo o al buio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETTAGLIO SERVIZI -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brandOrange font-bold tracking-wider uppercase text-sm">Competenza Multidisciplinare</span>
+                <h2 class="text-3xl md:text-5xl font-black text-anthracite mt-2 mb-4">I Nostri Servizi</h2>
+                <div class="w-24 h-1.5 bg-brandBlue mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Servizio 1 -->
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-200 group">
+                    <div class="flex items-center mb-6 gap-4">
+                        <i class="fa-solid fa-hammer text-4xl text-brandBlue group-hover:text-brandOrange transition"></i>
+                        <h3 class="text-2xl font-bold text-anthracite">Ristrutturazioni Edili</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4 text-justify">
+                        Andiamo ben oltre il semplice abbattimento di pareti. Gestiamo l'intero ciclo di vita del cantiere: dalla demolizione allo smaltimento calcinacci, fino alla posa di pavimenti e rivestimenti di altissimo pregio. Scegliendo noi, eviti il tipico (e logorante) "scaricabarile" tra muratore e idraulico. Ottimizziamo i tempi, usiamo solo malte e isolanti certificati e ti consegniamo la casa letteralmente pronta per essere arredata.
+                    </p>
+                    <ul class="text-sm font-semibold text-anthracite space-y-2 mt-4">
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Opere murarie e cartongesso</li>
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Isolamenti termici e acustici</li>
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Posa pavimenti e finiture</li>
+                    </ul>
+                </div>
+                
+                <!-- Servizio 2 -->
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-200 group">
+                    <div class="flex items-center mb-6 gap-4">
+                        <i class="fa-solid fa-bolt text-4xl text-brandBlue group-hover:text-brandOrange transition"></i>
+                        <h3 class="text-2xl font-bold text-anthracite">Elettricità & Domotica</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4 text-justify">
+                        Un impianto elettrico moderno non è più un semplice insieme di fili e interruttori. È il "sistema nervoso" della tua casa. Progettiamo quadri elettrici intelligenti, predisposti per carichi moderni come piastre a induzione e ricariche per auto elettriche. Integriamo sistemi domotici KNX o smart-home che ti permettono di creare scenari di illuminazione LED mozzafiato e controllare i consumi in tempo reale dal telefono.
+                    </p>
+                    <ul class="text-sm font-semibold text-anthracite space-y-2 mt-4">
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Quadri elettrici a norma CEI 64-8</li>
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Illuminotecnica LED avanzata</li>
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Smart Home e automazioni</li>
+                    </ul>
+                </div>
+
+                <!-- Servizio 3 -->
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-200 group">
+                    <div class="flex items-center mb-6 gap-4">
+                        <i class="fa-solid fa-snowflake text-4xl text-brandBlue group-hover:text-brandOrange transition"></i>
+                        <h3 class="text-2xl font-bold text-anthracite">Clima & Riscaldamento</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4 text-justify">
+                        Il comfort abitativo è scienza, non improvvisazione. Installiamo e calibriamo sistemi a pompa di calore ad altissima efficienza, caldaie a condensazione ibride e sofisticati impianti di riscaldamento e raffrescamento a pavimento o a soffitto. Il risultato? Una temperatura perfetta e omogenea 365 giorni all'anno, addio alla muffa, e un crollo verticale dei costi del gas metano.
+                    </p>
+                    <ul class="text-sm font-semibold text-anthracite space-y-2 mt-4">
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Pompe di calore e Ibridi</li>
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Riscaldamento a pavimento radiante</li>
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Climatizzazione estiva e VMC</li>
+                    </ul>
+                </div>
+
+                <!-- Servizio 4 -->
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-200 group">
+                    <div class="flex items-center mb-6 gap-4">
+                        <i class="fa-solid fa-shield-halved text-4xl text-brandBlue group-hover:text-brandOrange transition"></i>
+                        <h3 class="text-2xl font-bold text-anthracite">Sicurezza & TVCC</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4 text-justify">
+                        Proteggi ciò che ami di più con sistemi di sicurezza di livello bancario, lontani anni luce dai kit economici fai-da-te. Installiamo reti di videosorveglianza IP ad altissima risoluzione visibili da remoto, allarmi perimetrali invisibili e sistemi antintrusione con sensori a doppia tecnologia. Sistemi a prova di jammer (oscuratori di segnale) collegabili direttamente con le forze dell'ordine.
+                    </p>
+                    <ul class="text-sm font-semibold text-anthracite space-y-2 mt-4">
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Antifurti wireless e cablati</li>
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Telecamere IP con intelligenza artificiale</li>
+                        <li><i class="fa-solid fa-check text-brandOrange mr-2"></i> Sensori perimetrali esterni</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (ACCORDION) -->
+    <section class="py-20 bg-anthracite text-white border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">Domande Frequenti (FAQ)</h2>
+                <div class="w-24 h-1.5 bg-brandOrange mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-300">Tutto quello che devi sapere prima di iniziare i lavori.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="border border-gray-700 rounded-lg bg-gray-800 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none hover:bg-gray-700 transition" onclick="toggleFaq(this)">
+                        <span>1. Come funzionano le detrazioni fiscali al 65%? Devo occuparmi io della burocrazia?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-brandOrange"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-gray-900 text-gray-300 text-sm leading-relaxed">
+                        <div class="py-4">Assolutamente no. Gestiamo noi, tramite i nostri termotecnici e consulenti, l'intera pratica ENEA e burocratica. Recupererai fino al 65% (o 50% a seconda dell'intervento) dell'importo speso tramite detrazione IRPEF in 10 anni. Tu dovrai solo effettuare il bonifico "parlante", al resto pensiamo noi.</div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="border border-gray-700 rounded-lg bg-gray-800 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none hover:bg-gray-700 transition" onclick="toggleFaq(this)">
+                        <span>2. Quali sono i tempi medi per una ristrutturazione completa "chiavi in mano"?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-brandOrange"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-gray-900 text-gray-300 text-sm leading-relaxed">
+                        <div class="py-4">Le tempistiche variano in base alla metratura e agli interventi richiesti. Tuttavia, grazie alla formula del Referente Unico, i nostri cantieri non subiscono i classici "fermi" per l'attesa degli artigiani. Mettiamo nero su bianco nel preventivo una data di inizio e una data di fine lavori, che rispettiamo rigorosamente.</div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-gray-700 rounded-lg bg-gray-800 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none hover:bg-gray-700 transition" onclick="toggleFaq(this)">
+                        <span>3. Che garanzia offrite sui materiali e sull'installazione?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-brandOrange"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-gray-900 text-gray-300 text-sm leading-relaxed">
+                        <div class="py-4">Offriamo la garanzia legale di 2 anni su tutti i difetti di conformità e installazione, ma andiamo oltre. Selezioniamo marchi top di gamma (per caldaie, pompe di calore, domotica) che offrono garanzie produttore estese (spesso dai 5 ai 10 anni). Inoltre, tutti gli impianti sono certificati a norma di legge.</div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-gray-700 rounded-lg bg-gray-800 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none hover:bg-gray-700 transition" onclick="toggleFaq(this)">
+                        <span>4. Quali sono i reali vantaggi della domotica rispetto a un impianto tradizionale?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-brandOrange"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-gray-900 text-gray-300 text-sm leading-relaxed">
+                        <div class="py-4">I vantaggi sono enormi. 1) Sicurezza: puoi chiudere tapparelle, staccare prese ed inserire l'allarme con un tocco uscendo di casa. 2) Risparmio: il riscaldamento si attiva solo se serve, o in base al clima esterno. 3) Comfort: puoi accendere il clima prima di rientrare dal lavoro. 4) Valore: un immobile domotizzato vale dal 10% al 15% in più sul mercato immobiliare.</div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="border border-gray-700 rounded-lg bg-gray-800 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none hover:bg-gray-700 transition" onclick="toggleFaq(this)">
+                        <span>5. Cosa significa esattamente "Referente Unico" o "Chiavi in Mano"?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-brandOrange"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-gray-900 text-gray-300 text-sm leading-relaxed">
+                        <div class="py-4">Significa che firmerai un solo contratto e avrai un solo project manager con cui parlare. Se l'idraulico deve aspettare che il muratore finisca la traccia, ce la vediamo noi internamente. Tu non dovrai mai fare da "paciere" o coordinatore tra le diverse imprese. Niente stress, solo risultati.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEAD MAGNET FORM -->
+    <section id="contatti" class="py-20 bg-gray-100 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row border border-gray-200">
+                
+                <div class="md:w-5/12 bg-brandBlue p-10 text-white flex flex-col justify-center relative overflow-hidden">
+                    <!-- Elemento grafico -->
+                    <i class="fa-solid fa-helmet-safety absolute -bottom-10 -right-10 text-[200px] text-white/5 transform -rotate-12"></i>
+                    
+                    <h3 class="text-3xl font-black mb-4 relative z-10">Fai il primo passo.</h3>
+                    <p class="text-blue-200 mb-8 relative z-10 leading-relaxed">Compila il modulo. Analizzeremo il tuo immobile e le tue esigenze, fissando un <strong class="text-brandOrange">Sopralluogo 100% Gratuito</strong> per fornirti un computo metrico esatto.</p>
+                    
+                    <div class="space-y-6 relative z-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center"><i class="fa-solid fa-location-dot text-brandOrange"></i></div>
+                            <div>
+                                <div class="text-sm text-blue-200">Sede Operativa</div>
+                                <div class="font-semibold">Tromello (PV) e Provincia</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center"><i class="fa-solid fa-envelope text-brandOrange"></i></div>
+                            <div>
+                                <div class="text-sm text-blue-200">Email Diretta</div>
+                                <div class="font-semibold">info@mtaimpianti.it</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-7/12 p-10 bg-white">
+                    <form id="leadForm" onsubmit="submitForm(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="nome" class="block text-sm font-bold text-gray-700 mb-1">Nome e Cognome *</label>
+                                <input type="text" id="nome" required class="w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue transition outline-none" placeholder="Mario Rossi">
+                            </div>
+                            <div>
+                                <label for="telefono" class="block text-sm font-bold text-gray-700 mb-1">Telefono *</label>
+                                <input type="tel" id="telefono" required class="w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue transition outline-none" placeholder="340 1234567">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="servizio" class="block text-sm font-bold text-gray-700 mb-1">Di cosa hai bisogno? *</label>
+                            <select id="servizio" required class="w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue transition outline-none">
+                                <option value="" disabled selected>Seleziona un'opzione...</option>
+                                <option value="Ristrutturazione Completa">Ristrutturazione Completa "Chiavi in mano"</option>
+                                <option value="Impianto Elettrico / Domotica">Rifacimento Impianto Elettrico / Domotica</option>
+                                <option value="Climatizzazione / Caldaia">Pompa di Calore / Climatizzazione</option>
+                                <option value="Sicurezza / Allarme">Sistemi di Sicurezza e TVCC</option>
+                                <option value="Altro">Altro / Consulenza tecnica</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="messaggio" class="block text-sm font-bold text-gray-700 mb-1">Note aggiuntive (Opzionale)</label>
+                            <textarea id="messaggio" rows="3" class="w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue transition outline-none resize-none" placeholder="Es. Vorrei rifare i bagni e l'impianto di riscaldamento..."></textarea>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-brandOrange hover:bg-brandOrangeHover text-white font-black py-4 px-6 rounded-lg text-xl shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center gap-2 group">
+                                RICHIEDI SOPRALLUOGO <i class="fa-solid fa-paper-plane group-hover:translate-x-1 transition"></i>
+                            </button>
+                            <p class="text-center text-xs text-gray-400 mt-4"><i class="fa-solid fa-shield-halved mr-1"></i> I tuoi dati sono trattati in conformità al GDPR 679/2016 per esaudire la tua richiesta.</p>
+                        </div>
+
+                        <!-- Messaggio di Successo -->
+                        <div id="successMessage" class="hidden mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg text-center font-bold">
+                            <i class="fa-solid fa-circle-check mr-2"></i> Richiesta ricevuta! Il nostro ufficio tecnico ti chiamerà a breve.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER ESPANSO -->
+    <footer class="bg-anthracite text-gray-300 border-t-4 border-brandOrange">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                
+                <!-- Logo & About -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-brandBlue text-white flex items-center justify-center rounded font-black shadow-inner text-sm">MTA</div>
+                        <span class="font-black text-white text-xl">IMPIANTI</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Esperti in impiantistica avanzata e ristrutturazioni edilizie "chiavi in mano". Il tuo referente unico a Tromello e in tutta la Lomellina.
+                    </p>
+                    <div class="flex gap-3 pt-2">
+                        <a href="#" class="w-8 h-8 rounded bg-gray-800 flex items-center justify-center hover:bg-brandBlue text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded bg-gray-800 flex items-center justify-center hover:bg-brandBlue text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Dati Aziendali -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm border-b border-gray-700 pb-2">Dati Societari</h4>
+                    <ul class="text-sm text-gray-400 space-y-3">
+                        <li><strong>Ragione Sociale:</strong> MTA Impianti di Tiraboschi M. Srl</li>
+                        <li><strong>Sede Legale:</strong> Via Roma 1, 27020 Tromello (PV) <br><em class="text-xs text-gray-500">(Indirizzo indicativo - da aggiornare)</em></li>
+                        <li><strong>P. IVA / C.F.:</strong> 00000000000</li>
+                        <li><strong>Numero REA:</strong> PV-000000</li>
+                        <li><strong>Capitale Sociale:</strong> € 10.000,00 i.v.</li>
+                    </ul>
+                </div>
+
+                <!-- Contatti -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm border-b border-gray-700 pb-2">Contatti Ufficio</h4>
+                    <ul class="text-sm text-gray-400 space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-phone mt-1 text-brandOrange"></i>
+                            <div>
+                                <div class="font-bold text-white">0382.000000</div>
+                                <div class="text-xs">Assistenza clienti</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-envelope mt-1 text-brandOrange"></i>
+                            <div>
+                                <div class="font-bold text-white">info@mtaimpianti.it</div>
+                                <div class="text-xs">Preventivi e Amministrazione</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-envelope-circle-check mt-1 text-brandOrange"></i>
+                            <div>
+                                <div class="font-bold text-white">mtaimpianti@pec.it</div>
+                                <div class="text-xs">Posta Elettronica Certificata</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Orari -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm border-b border-gray-700 pb-2">Orari Operativi</h4>
+                    <ul class="text-sm text-gray-400 space-y-2">
+                        <li class="flex justify-between border-b border-gray-800 pb-1"><span>Lunedì - Venerdì:</span> <span>08:00 - 18:00</span></li>
+                        <li class="flex justify-between border-b border-gray-800 pb-1"><span>Sabato:</span> <span>08:00 - 12:30</span></li>
+                        <li class="flex justify-between pb-1 text-red-400"><span>Domenica:</span> <span>Chiuso</span></li>
+                        <li class="mt-4 pt-2 text-xs text-gray-500">Pronto intervento garantito h24 per i clienti con contratto di manutenzione attivo.</li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-800 text-center text-xs text-gray-500 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>&copy; 2024 MTA Impianti Srl. Tutti i diritti riservati.</p>
+                <div class="space-x-4">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TASTO WHATSAPP FLOTTANTE -->
+    <a href="https://wa.me/390000000000" target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-[0_4px_14px_0_rgba(37,211,102,0.5)] hover:bg-[#128C7E] transition transform hover:scale-110 z-50 animate-bounce" style="animation-duration: 2s;">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPT GESTIONALI (COUNTDOWN, FAQ, FORM) -->
+    <script>
+        // 1. COUNTDOWN DINAMICO (Si resetta in automatico per creare urgenza)
+        function initCountdown() {
+            const countEl = document.getElementById('countdown');
+            // Imposta sempre una scadenza a 5 giorni e qualche ora da "ora" per il template
+            let countDownDate = new Date().getTime() + (5 * 24 * 60 * 60 * 1000) + (14 * 60 * 60 * 1000);
+
+            const x = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countEl.innerHTML = `${days}g ${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m ${seconds.toString().padStart(2, '0')}s`;
+
+                if (distance < 0) {
+                    clearInterval(x);
+                    countEl.innerHTML = "OFFERTA SCADUTA";
+                }
+            }, 1000);
+        }
+        initCountdown();
+
+        // 2. ACCORDION FAQ
+        function toggleFaq(btn) {
+            const isAttivo = btn.classList.contains('active');
+            
+            // Chiudi tutte le altre FAQ
+            document.querySelectorAll('.faq-btn').forEach(b => {
+                b.classList.remove('active');
+                b.nextElementSibling.classList.remove('open');
+            });
+
+            // Se non era attiva, aprila
+            if (!isAttivo) {
+                btn.classList.add('active');
+                btn.nextElementSibling.classList.add('open');
+            }
+        }
+
+        // 3. INVIO FORM
+        function submitForm(event) {
+            event.preventDefault(); 
+            const btn = event.target.querySelector('button[type="submit"]');
+            const successMsg = document.getElementById('successMessage');
+            
+            // UI di caricamento
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Invio in corso...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // Simulazione invio dati
+            setTimeout(() => {
+                btn.style.display = 'none';
+                successMsg.classList.remove('hidden');
+                event.target.reset(); // Svuota il form
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
